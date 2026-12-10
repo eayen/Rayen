@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>طلب تفصيل خاص - Made to Order</title>
     <style>
         :root {
@@ -10,7 +10,7 @@
             --text-color: #111111;
             --gray-light: #f5f5f5;
             --gray-border: #e0e0e0;
-            --gray-text: #666666;
+            --gray-dark: #666666;
             --accent: #000000;
         }
 
@@ -19,7 +19,6 @@
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -34,41 +33,43 @@
         header {
             text-align: center;
             margin-bottom: 24px;
-            padding-bottom: 16px;
             border-bottom: 1px solid var(--gray-border);
+            padding-bottom: 16px;
         }
 
-        header h1 {
+        h1 {
             font-size: 1.25rem;
             font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        header p {
+        .subtitle {
             font-size: 0.85rem;
-            color: var(--gray-text);
+            color: var(--gray-dark);
+            margin-top: 4px;
+        }
+
+        .section {
+            margin-bottom: 20px;
         }
 
         .section-title {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
             margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .card {
-            background: var(--bg-color);
-            border: 1.5s solid var(--text-color);
-            border-radius: 8px;
+        /* Product Card */
+        .product-card {
+            border: 2px solid var(--accent);
             padding: 16px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            background: var(--bg-color);
         }
 
-        .product-info h2 {
+        .product-name {
             font-size: 1.1rem;
             font-weight: 700;
             margin-bottom: 4px;
@@ -76,191 +77,156 @@
 
         .product-meta {
             font-size: 0.85rem;
-            color: var(--gray-text);
-            margin-bottom: 12px;
+            color: var(--gray-dark);
+            margin-bottom: 8px;
         }
 
         .product-price {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 700;
         }
 
-        .options-group {
-            margin-bottom: 16px;
-        }
-
-        label.label-title {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--text-color);
-        }
-
-        .sizes-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+        /* Options & Inputs */
+        .options-grid {
+            display: flex;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .size-btn {
-            background: var(--bg-color);
+            flex: 1;
+            min-width: 50px;
+            padding: 10px;
             border: 1px solid var(--gray-border);
-            border-radius: 6px;
-            padding: 10px 0;
-            font-size: 0.9rem;
+            background: var(--bg-color);
+            text-align: center;
             font-weight: 600;
             cursor: pointer;
-            text-align: center;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
         }
 
         .size-btn.active {
+            border-color: var(--accent);
             background: var(--accent);
             color: #fff;
-            border-color: var(--accent);
         }
 
-        .checkbox-container {
+        .checkbox-label {
             display: flex;
             align-items: center;
-            padding: 10px 12px;
-            background: var(--gray-light);
-            border-radius: 6px;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--gray-border);
             margin-bottom: 8px;
             cursor: pointer;
             font-size: 0.9rem;
         }
 
-        .checkbox-container input {
-            margin-left: 10px;
+        .checkbox-label input[type="checkbox"] {
             width: 18px;
             height: 18px;
             accent-color: var(--accent);
         }
 
-        .checkbox-container span {
-            flex-grow: 1;
-            display: flex;
-            justify-content: space-between;
-        }
-
         textarea {
             width: 100%;
-            padding: 10px;
+            padding: 12px;
             border: 1px solid var(--gray-border);
-            border-radius: 6px;
-            font-size: 0.9rem;
+            background: var(--bg-color);
             resize: none;
-            height: 70px;
-            outline: none;
+            height: 80px;
+            font-size: 0.9rem;
         }
 
         textarea:focus {
-            border-color: var(--accent);
+            outline: 1px solid var(--accent);
         }
 
-        .financials {
+        /* Summary Box */
+        .summary-box {
             background: var(--gray-light);
-            border-radius: 8px;
             padding: 16px;
-            margin-bottom: 20px;
+            border: 1px solid var(--gray-border);
         }
 
-        .financial-row {
+        .summary-row {
             display: flex;
             justify-content: space-between;
             margin-bottom: 8px;
             font-size: 0.9rem;
         }
 
-        .financial-row.total {
+        .summary-row.total {
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1rem;
             border-top: 1px solid var(--gray-border);
             padding-top: 8px;
             margin-top: 8px;
         }
 
-        .financial-row.deposit {
+        .summary-row.deposit {
             color: #d9534f;
             font-weight: 600;
         }
 
+        /* Terms Box */
         .terms-box {
             font-size: 0.75rem;
-            color: var(--gray-text);
+            color: var(--gray-dark);
             background: var(--gray-light);
             padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-        }
-
-        .terms-box ul {
-            padding-right: 15px;
-            margin-top: 4px;
-        }
-
-        .terms-box li {
-            margin-bottom: 3px;
-        }
-
-        .action-btn {
-            width: 100%;
-            background: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 14px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
+            border: 1px solid var(--gray-border);
             margin-bottom: 12px;
-            opacity: 0.5;
-            pointer-events: none;
-            transition: opacity 0.2s;
+            max-height: 100px;
+            overflow-y: auto;
         }
 
-        .action-btn.enabled {
-            opacity: 1;
-            pointer-events: auto;
+        /* Actions */
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
         }
 
-        .output-section {
+        .btn-primary:disabled {
+            background: var(--gray-border);
+            color: var(--gray-dark);
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        .btn-secondary.visible {
+            display: block;
+        }
+
+        #outputModal {
             display: none;
             margin-top: 20px;
-            border-top: 1px dashed var(--gray-border);
-            padding-top: 16px;
-        }
-
-        .output-box {
+            padding: 16px;
+            border: 2px dashed var(--accent);
             background: var(--gray-light);
-            padding: 12px;
-            border-radius: 6px;
+            white-space: pre-wrap;
             font-family: monospace;
             font-size: 0.8rem;
-            white-space: pre-wrap;
-            margin-bottom: 12px;
-            direction: ltr;
-            text-align: left;
-        }
-
-        .btn-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .secondary-btn {
-            background: var(--bg-color);
-            color: var(--text-color);
-            border: 1px solid var(--text-color);
-            border-radius: 6px;
-            padding: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: center;
         }
     </style>
 </head>
@@ -268,91 +234,92 @@
 
     <header>
         <h1>Made to Order</h1>
-        <p>طلب تفصيل مخصص - قطع Basic</p>
+        <div class="subtitle">خدمة التفصيل حسب الطلب</div>
     </header>
 
     <main>
-        <!-- تفاصيل القطعة -->
-        <div class="card product-info">
-            <h2 id="prod-name">Hoodie Basic Heavyweight</h2>
-            <div class="product-meta" id="prod-fabric">قماش: Coton lourd 450gsm</div>
-            <div class="product-price" id="prod-base-price">120 د.م</div>
-        </div>
-
-        <!-- اختيار المقاس -->
-        <div class="options-group">
-            <label class="label-title">اختر المقاس:</label>
-            <div class="sizes-grid" id="sizes-container">
-                <!-- يُملأ عبر جافاسكريبت -->
+        <!-- Product Section -->
+        <section class="section">
+            <div class="section-title">القطعة الأساسية</div>
+            <div class="product-card" id="productCard">
+                <!-- Data injected via JS -->
             </div>
-        </div>
+        </section>
 
-        <!-- اللمسات الإضافية -->
-        <div class="options-group">
-            <label class="label-title">لمسات وتعديلات إضافية:</label>
-            <div id="customizations-container">
-                <!-- يُملأ عبر جافاسكريبت -->
+        <!-- Sizes Section -->
+        <section class="section">
+            <div class="section-title">اختر المقاس</div>
+            <div class="options-grid" id="sizesContainer">
+                <!-- Sizes injected via JS -->
             </div>
-        </div>
+        </section>
 
-        <!-- ملاحظات -->
-        <div class="options-group">
-            <label class="label-title">ملاحظة قصيرة (اختياري):</label>
-            <textarea id="user-notes" placeholder="أي تعليمات إضافية خاصة بالتفصيل..."></textarea>
-        </div>
-
-        <!-- الحسابات المالية -->
-        <div class="financials">
-            <div class="financial-row">
-                <span>السعر الأساسي:</span>
-                <span id="calc-base">120 د.م</span>
+        <!-- Customizations Section -->
+        <section class="section">
+            <div class="section-title">لمسات إضافية</div>
+            <div id="customizationsContainer">
+                <!-- Customizations injected via JS -->
             </div>
-            <div class="financial-row">
-                <span>إضافات التعديل:</span>
-                <span id="calc-extras">0 د.م</span>
-            </div>
-            <div class="financial-row total">
-                <span>الإجمالي النهائي:</span>
-                <span id="calc-total">120 د.م</span>
-            </div>
-            <div class="financial-row deposit">
-                <span>العربون المطلوب (40%):</span>
-                <span id="calc-deposit">48 د.م</span>
-            </div>
-        </div>
+        </section>
 
-        <!-- الشروط والأحكام -->
-        <div class="terms-box">
-            <strong>شروط البراند:</strong>
-            <ul>
-                <li id="term-deposit">العربون مخصص لحجز القماش وبدء التصنيع ويُخصم بالكامل من السعر النهائي.</li>
-                <li id="term-mod">يُسمح بتعديل التفاصيل قبل بدء القص فقط؛ بعد بدء التنفيذ يُغلق التعديل.</li>
-            </ul>
-        </div>
+        <!-- Notes Section -->
+        <section class="section">
+            <div class="section-title">ملاحظات إضافية (اختياري)</div>
+            <textarea id="userNotes" placeholder="أي تفاصيل خاصة بالمقاس أو الطلب..."></textarea>
+        </section>
 
-        <!-- الموافقة الإلزامية -->
-        <div class="checkbox-container">
-            <input type="checkbox" id="terms-accept">
-            <span style="font-size: 0.8rem; font-weight: 600;">أقر بموافقتي على شروط التفصيل ودفع العربون لبدء التنفيذ.</span>
-        </div>
-
-        <!-- زر التأكيد -->
-        <button class="action-btn" id="submit-btn">تأكيد الطلب وعرض الملخص</button>
-
-        <!-- مخرج الملخص -->
-        <div class="output-section" id="output-section">
-            <div class="section-title">ملخص الطلب الجاهز:</div>
-            <div class="output-box" id="summary-output"></div>
-            <div class="btn-group">
-                <button class="secondary-btn" id="copy-btn">نسخ الملخص</button>
-                <button class="secondary-btn" id="whatsapp-btn" style="background: #25d366; color: white; border: none;">إرسال عبر واتساب</button>
+        <!-- Summary Section -->
+        <section class="section">
+            <div class="section-title">ملخص الحساب</div>
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>السعر الأساسي:</span>
+                    <span id="basePriceDisplay">0 ر.س</span>
+                </div>
+                <div class="summary-row">
+                    <span>إضافات التعديل:</span>
+                    <span id="addonsPriceDisplay">0 ر.س</span>
+                </div>
+                <div class="summary-row total">
+                    <span>السعر الإجمالي:</span>
+                    <span id="totalPriceDisplay">0 ر.س</span>
+                </div>
+                <div class="summary-row deposit">
+                    <span>العربون المطلوب (40%):</span>
+                    <span id="depositPriceDisplay">0 ر.س</span>
+                </div>
+                <div class="summary-row" style="font-size: 0.8rem; color: var(--gray-dark); margin-top: 4px;">
+                    <span>المتبقي عند الاستلام:</span>
+                    <span id="remainingDisplay">0 ر.س</span>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <!-- Terms & Conditions -->
+        <section class="section">
+            <div class="terms-box" id="termsBox">
+                <strong>شروط البراند:</strong><br>
+                • العربون مخصص لحجز القماش وبدء التصنيع ويُخصم بالكامل من السعر النهائي.<br>
+                • يُسمح بتعديل التفاصيل قبل بدء القص فقط؛ بعد بدء التنفيذ يُغلق التعديل.<br>
+                • يُحدد وقت التنفيذ حسب ترتيب تأكيد العربون ونوع اللمسات الإضافية.
+            </div>
+            <label class="checkbox-label">
+                <input type="checkbox" id="termsCheck">
+                <span>أقر بأنني قرأت الشروط وأوافق على سياسة العربون والتعديل.</span>
+            </label>
+        </section>
+
+        <!-- Actions -->
+        <section class="section">
+            <button class="btn-primary" id="submitBtn" disabled>تأكيد الطلب وإنشاء الملخص</button>
+            <button class="btn-secondary" id="copyBtn" style="margin-top: 8px;">نسخ ملخص الطلب</button>
+            <div id="outputModal"></div>
+        </section>
     </main>
 
     <script>
-        // البيانات القادمة من الباك إند أو الكتالوج
-        const catalogData = {
+        // Data Source
+        const productData = {
             id: 1,
             name: "Hoodie Basic Heavyweight",
             base_price: 120,
@@ -362,160 +329,160 @@
             customization_options: [
                 { label: "Numerotation 01/01", price: 15 },
                 { label: "Broderie legere", price: 20 }
-            ]
+            ],
+            rules: "Modification possible avant la coupe uniquement. Acompte requis pour lancer la production."
         };
 
-        // حالة الطلب الحالية
+        // State
         let state = {
             selectedSize: null,
-            selectedCustomizations: [],
-            notes: ""
+            selectedAddons: [],
+            notes: "",
+            termsAccepted: false
         };
 
-        // عناصر واجهة المستخدم
-        const sizesContainer = document.getElementById('sizes-container');
-        const customizationsContainer = document.getElementById('customizations-container');
-        const calcBase = document.getElementById('calc-base');
-        const calcExtras = document.getElementById('calc-extras');
-        const calcTotal = document.getElementById('calc-total');
-        const calcDeposit = document.getElementById('calc-deposit');
-        const termsAccept = document.getElementById('terms-accept');
-        const submitBtn = document.getElementById('submit-btn');
-        const userNotes = document.getElementById('user-notes');
-        const outputSection = document.getElementById('output-section');
-        const summaryOutput = document.getElementById('summary-output');
-        const copyBtn = document.getElementById('copy-btn');
-        const whatsappBtn = document.getElementById('whatsapp-btn');
+        // DOM Elements
+        const productCard = document.getElementById('productCard');
+        const sizesContainer = document.getElementById('sizesContainer');
+        const customizationsContainer = document.getElementById('customizationsContainer');
+        const userNotes = document.getElementById('userNotes');
+        const termsCheck = document.getElementById('termsCheck');
+        const submitBtn = document.getElementById('submitBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const outputModal = document.getElementById('outputModal');
 
-        // تهيئة الواجهة
-        function initUI() {
-            document.getElementById('prod-name').textContent = catalogData.name;
-            document.getElementById('prod-fabric').textContent = `قماش: ${catalogData.fabric}`;
-            document.getElementById('prod-base-price').textContent = `${catalogData.base_price} د.م`;
+        const basePriceDisplay = document.getElementById('basePriceDisplay');
+        const addonsPriceDisplay = document.getElementById('addonsPriceDisplay');
+        const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+        const depositPriceDisplay = document.getElementById('depositPriceDisplay');
+        const remainingDisplay = document.getElementById('remainingDisplay');
 
-            // بناء المقاسات
-            catalogData.sizes.forEach(size => {
-                const btn = document.createElement('div');
-                btn.className = 'size-btn';
-                btn.textContent = size;
-                btn.onclick = () => selectSize(size, btn);
-                sizesContainer.appendChild(btn);
-            });
+        // Initialize UI
+        function init() {
+            // Render Product
+            productCard.innerHTML = `
+                <div class="product-name">${productData.name}</div>
+                <div class="product-meta">القماش: ${productData.fabric}</div>
+                <div class="product-price">${productData.base_price} ر.س</div>
+            `;
 
-            // بناء التعديلات
-            catalogData.customization_options.forEach((opt, index) => {
-                const label = document.createElement('label');
-                label.className = 'checkbox-container';
-                label.innerHTML = `
-                    <input type="checkbox" data-index="${index}">
-                    <span>
-                        <span>${opt.label}</span>
-                        <strong>+${opt.price} د.م</strong>
-                    </span>
-                `;
-                const checkbox = label.querySelector('input');
-                checkbox.onchange = () => toggleCustomization(opt, checkbox.checked);
-                customizationsContainer.appendChild(label);
-            });
+            // Render Sizes
+            sizesContainer.innerHTML = productData.sizes.map(size => `
+                <button type="button" class="size-btn" data-size="${size}">${size}</button>
+            `).join('');
+
+            // Render Customizations
+            customizationsContainer.innerHTML = productData.customization_options.map((opt, index) => `
+                <label class="checkbox-label">
+                    <input type="checkbox" class="addon-checkbox" data-index="${index}">
+                    <span style="flex:1;">${opt.label}</span>
+                    <span style="font-weight:600;">+${opt.price} ر.س</span>
+                </label>
+            `).join('');
 
             updateCalculations();
         }
 
-        function selectSize(size, element) {
-            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-            element.classList.add('active');
-            state.selectedSize = size;
-            checkFormValidity();
-        }
-
-        function toggleCustomization(opt, isChecked) {
-            if (isChecked) {
-                state.selectedCustomizations.push(opt);
-            } else {
-                state.selectedCustomizations = state.selectedCustomizations.filter(item => item.label !== opt.label);
+        // Event Listeners
+        sizesContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('size-btn')) {
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                state.selectedSize = e.target.getAttribute('data-size');
+                validateForm();
             }
-            updateCalculations();
+        });
+
+        customizationsContainer.addEventListener('change', (e) => {
+            if (e.target.classList.contains('addon-checkbox')) {
+                const index = e.target.getAttribute('data-index');
+                const option = productData.customization_options[index];
+                
+                if (e.target.checked) {
+                    state.selectedAddons.push(option);
+                } else {
+                    state.selectedAddons = state.selectedAddons.filter(item => item.label !== option.label);
+                }
+                updateCalculations();
+            }
+        });
+
+        userNotes.addEventListener('input', (e) => {
+            state.notes = e.target.value;
+        });
+
+        termsCheck.addEventListener('change', (e) => {
+            state.termsAccepted = e.target.checked;
+            validateForm();
+        });
+
+        function calculateTotals() {
+            const base = productData.base_price;
+            const addons = state.selectedAddons.reduce((sum, item) => sum + item.price, 0);
+            const total = base + addons;
+            const deposit = total * productData.deposit_rate;
+            const remaining = total - deposit;
+
+            return { base, addons, total, deposit, remaining };
         }
 
         function updateCalculations() {
-            const base = catalogData.base_price;
-            const extras = state.selectedCustomizations.reduce((sum, item) => sum + item.price, 0);
-            const total = base + extras;
-            const deposit = total * catalogData.deposit_rate;
-
-            calcBase.textContent = `${base} د.م`;
-            calcExtras.textContent = `${extras} د.م`;
-            calcTotal.textContent = `${total} د.م`;
-            calcDeposit.textContent = `${deposit.toFixed(0)} د.م`;
-        }
-
-        userNotes.oninput = (e) => {
-            state.notes = e.target.value.trim();
-        };
-
-        termsAccept.onchange = () => {
-            checkFormValidity();
-        };
-
-        function checkFormValidity() {
-            if (state.selectedSize && termsAccept.checked) {
-                submitBtn.classList.add('enabled');
-            } else {
-                submitBtn.classList.remove('enabled');
-            }
-        }
-
-        // توليد ملخص الطلب
-        submitBtn.onclick = () => {
-            const extras = state.selectedCustomizations.reduce((sum, item) => sum + item.price, 0);
-            const total = catalogData.base_price + extras;
-            const deposit = (total * catalogData.deposit_rate).toFixed(0);
-
-            let summaryText = `[طلب تفصيل خاص - Made to Order]\n`;
-            summaryText += `--------------------------\n`;
-            summaryText += `القطعة: ${catalogData.name}\n`;
-            summaryText += `القماش: ${catalogData.fabric}\n`;
-            summaryText += `المقاس: ${state.selectedSize}\n`;
+            const { base, addons, total, deposit, remaining } = calculateTotals();
             
-            if (state.selectedCustomizations.length > 0) {
-                summaryText += `التعديلات واللمسات:\n`;
-                state.selectedCustomizations.forEach(c => {
-                    summaryText += ` - ${c.label} (${c.price} د.م)\n`;
-                });
+            basePriceDisplay.textContent = `${base} ر.س`;
+            addonsPriceDisplay.textContent = `${addons} ر.س`;
+            totalPriceDisplay.textContent = `${total} ر.س`;
+            depositPriceDisplay.textContent = `${deposit.toFixed(2)} ر.س`;
+            remainingDisplay.textContent = `${remaining.toFixed(2)} ر.س`;
+        }
+
+        function validateForm() {
+            if (state.selectedSize && state.termsAccepted) {
+                submitBtn.removeAttribute('disabled');
             } else {
-                summaryText += `التعديلات: بدون إضافات\n`;
+                submitBtn.setAttribute('disabled', 'true');
             }
+        }
 
-            if (state.notes) {
-                summaryText += `ملاحظات: ${state.notes}\n`;
-            }
+        submitBtn.addEventListener('click', () => {
+            const { total, deposit, remaining } = calculateTotals();
+            const addonsText = state.selectedAddons.length > 0 
+                ? state.selectedAddons.map(a => `- ${a.label} (${a.price} ر.س)`).join('\n')
+                : 'لا توجد إضافات';
 
-            summaryText += `--------------------------\n`;
-            summaryText += `الإجمالي: ${total} د.م\n`;
-            summaryText += `العربون المطلوب لحجز القماش: ${deposit} د.م\n`;
-            summaryText += `موافق على شروط البراند وسياسة العربون.`;
+            const summaryText = `--- ملخص طلب Made to Order ---
+القطعة: ${productData.name}
+المقاس: ${state.selectedSize}
+القماش: ${productData.fabric}
 
-            summaryOutput.textContent = summaryText;
-            outputSection.style.display = 'block';
-            outputSection.scrollIntoView({ behavior: 'smooth' });
-        };
+الإضافات:
+${addonsText}
 
-        // زر النسخ
-        copyBtn.onclick = () => {
-            navigator.clipboard.writeText(summaryOutput.textContent).then(() => {
-                copyBtn.textContent = "تم النسخ!";
-                setTimeout(() => copyBtn.textContent = "نسخ الملخص", 2000);
+ملاحظات: ${state.notes || 'لا يوجد'}
+
+السعر الإجمالي: ${total} ر.س
+العربون المطلوب (40%): ${deposit.toFixed(2)} ر.س
+المتبقي عند الاستلام: ${remaining.toFixed(2)} ر.س
+--------------------------------
+أقر بالموافقة على سياسة العربون والتعديل قبل القص.`;
+
+            outputModal.textContent = summaryText;
+            outputModal.style.display = 'block';
+            copyBtn.classList.add('visible');
+            outputModal.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(outputModal.textContent).then(() => {
+                copyBtn.textContent = "تم النسخ بنجاح!";
+                setTimeout(() => {
+                    copyBtn.textContent = "نسخ ملخص الطلب";
+                }, 2000);
             });
-        };
+        });
 
-        // زر الواتساب (افتراضي لرقم تجريبي أو عام)
-        whatsappBtn.onclick = () => {
-            const text = encodeURIComponent(summaryOutput.textContent);
-            window.open(`https://wa.me/?text=${text}`, '_blank');
-        };
-
-        // تشغيل التطبيق
-        initUI();
+        // Run Init
+        init();
     </script>
 </body>
 </html>
