@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>طلب تفصيل خاص - Made to Order</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --gray-light: #f5f5f5;
+            --gray-border: #e0e0e0;
+            --gray-text: #666666;
+            --accent: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            padding: 16px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--bg-color);
+            border: 1.5s solid var(--text-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .product-info h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .product-meta {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .options-group {
+            margin-bottom: 16px;
+        }
+
+        label.label-title {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-color);
+        }
+
+        .sizes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .size-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--gray-border);
+            border-radius: 6px;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .size-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--gray-light);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-container input {
+            margin-left: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .checkbox-container span {
+            flex-grow: 1;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--gray-border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            resize: none;
+            height: 70px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .financials {
+            background: var(--gray-light);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .financial-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .financial-row.total {
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-top: 1px solid var(--gray-border);
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+
+        .financial-row.deposit {
+            color: #d9534f;
+            font-weight: 600;
+        }
+
+        .terms-box {
+            font-size: 0.75rem;
+            color: var(--gray-text);
+            background: var(--gray-light);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        .terms-box ul {
+            padding-right: 15px;
+            margin-top: 4px;
+        }
+
+        .terms-box li {
+            margin-bottom: 3px;
+        }
+
+        .action-btn {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 12px;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .action-btn.enabled {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .output-section {
+            display: none;
+            margin-top: 20px;
+            border-top: 1px dashed var(--gray-border);
+            padding-top: 16px;
+        }
+
+        .output-box {
+            background: var(--gray-light);
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            margin-bottom: 12px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .secondary-btn {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Made to Order</h1>
+        <p>طلب تفصيل مخصص - قطع Basic</p>
+    </header>
+
+    <main>
+        <!-- تفاصيل القطعة -->
+        <div class="card product-info">
+            <h2 id="prod-name">Hoodie Basic Heavyweight</h2>
+            <div class="product-meta" id="prod-fabric">قماش: Coton lourd 450gsm</div>
+            <div class="product-price" id="prod-base-price">120 د.م</div>
+        </div>
+
+        <!-- اختيار المقاس -->
+        <div class="options-group">
+            <label class="label-title">اختر المقاس:</label>
+            <div class="sizes-grid" id="sizes-container">
+                <!-- يُملأ عبر جافاسكريبت -->
+            </div>
+        </div>
+
+        <!-- اللمسات الإضافية -->
+        <div class="options-group">
+            <label class="label-title">لمسات وتعديلات إضافية:</label>
+            <div id="customizations-container">
+                <!-- يُملأ عبر جافاسكريبت -->
+            </div>
+        </div>
+
+        <!-- ملاحظات -->
+        <div class="options-group">
+            <label class="label-title">ملاحظة قصيرة (اختياري):</label>
+            <textarea id="user-notes" placeholder="أي تعليمات إضافية خاصة بالتفصيل..."></textarea>
+        </div>
+
+        <!-- الحسابات المالية -->
+        <div class="financials">
+            <div class="financial-row">
+                <span>السعر الأساسي:</span>
+                <span id="calc-base">120 د.م</span>
+            </div>
+            <div class="financial-row">
+                <span>إضافات التعديل:</span>
+                <span id="calc-extras">0 د.م</span>
+            </div>
+            <div class="financial-row total">
+                <span>الإجمالي النهائي:</span>
+                <span id="calc-total">120 د.م</span>
+            </div>
+            <div class="financial-row deposit">
+                <span>العربون المطلوب (40%):</span>
+                <span id="calc-deposit">48 د.م</span>
+            </div>
+        </div>
+
+        <!-- الشروط والأحكام -->
+        <div class="terms-box">
+            <strong>شروط البراند:</strong>
+            <ul>
+                <li id="term-deposit">العربون مخصص لحجز القماش وبدء التصنيع ويُخصم بالكامل من السعر النهائي.</li>
+                <li id="term-mod">يُسمح بتعديل التفاصيل قبل بدء القص فقط؛ بعد بدء التنفيذ يُغلق التعديل.</li>
+            </ul>
+        </div>
+
+        <!-- الموافقة الإلزامية -->
+        <div class="checkbox-container">
+            <input type="checkbox" id="terms-accept">
+            <span style="font-size: 0.8rem; font-weight: 600;">أقر بموافقتي على شروط التفصيل ودفع العربون لبدء التنفيذ.</span>
+        </div>
+
+        <!-- زر التأكيد -->
+        <button class="action-btn" id="submit-btn">تأكيد الطلب وعرض الملخص</button>
+
+        <!-- مخرج الملخص -->
+        <div class="output-section" id="output-section">
+            <div class="section-title">ملخص الطلب الجاهز:</div>
+            <div class="output-box" id="summary-output"></div>
+            <div class="btn-group">
+                <button class="secondary-btn" id="copy-btn">نسخ الملخص</button>
+                <button class="secondary-btn" id="whatsapp-btn" style="background: #25d366; color: white; border: none;">إرسال عبر واتساب</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // البيانات القادمة من الباك إند أو الكتالوج
+        const catalogData = {
+            id: 1,
+            name: "Hoodie Basic Heavyweight",
+            base_price: 120,
+            deposit_rate: 0.4,
+            fabric: "Coton lourd 450gsm",
+            sizes: ["S", "M", "L", "XL"],
+            customization_options: [
+                { label: "Numerotation 01/01", price: 15 },
+                { label: "Broderie legere", price: 20 }
+            ]
+        };
+
+        // حالة الطلب الحالية
+        let state = {
+            selectedSize: null,
+            selectedCustomizations: [],
+            notes: ""
+        };
+
+        // عناصر واجهة المستخدم
+        const sizesContainer = document.getElementById('sizes-container');
+        const customizationsContainer = document.getElementById('customizations-container');
+        const calcBase = document.getElementById('calc-base');
+        const calcExtras = document.getElementById('calc-extras');
+        const calcTotal = document.getElementById('calc-total');
+        const calcDeposit = document.getElementById('calc-deposit');
+        const termsAccept = document.getElementById('terms-accept');
+        const submitBtn = document.getElementById('submit-btn');
+        const userNotes = document.getElementById('user-notes');
+        const outputSection = document.getElementById('output-section');
+        const summaryOutput = document.getElementById('summary-output');
+        const copyBtn = document.getElementById('copy-btn');
+        const whatsappBtn = document.getElementById('whatsapp-btn');
+
+        // تهيئة الواجهة
+        function initUI() {
+            document.getElementById('prod-name').textContent = catalogData.name;
+            document.getElementById('prod-fabric').textContent = `قماش: ${catalogData.fabric}`;
+            document.getElementById('prod-base-price').textContent = `${catalogData.base_price} د.م`;
+
+            // بناء المقاسات
+            catalogData.sizes.forEach(size => {
+                const btn = document.createElement('div');
+                btn.className = 'size-btn';
+                btn.textContent = size;
+                btn.onclick = () => selectSize(size, btn);
+                sizesContainer.appendChild(btn);
+            });
+
+            // بناء التعديلات
+            catalogData.customization_options.forEach((opt, index) => {
+                const label = document.createElement('label');
+                label.className = 'checkbox-container';
+                label.innerHTML = `
+                    <input type="checkbox" data-index="${index}">
+                    <span>
+                        <span>${opt.label}</span>
+                        <strong>+${opt.price} د.م</strong>
+                    </span>
+                `;
+                const checkbox = label.querySelector('input');
+                checkbox.onchange = () => toggleCustomization(opt, checkbox.checked);
+                customizationsContainer.appendChild(label);
+            });
+
+            updateCalculations();
+        }
+
+        function selectSize(size, element) {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            element.classList.add('active');
+            state.selectedSize = size;
+            checkFormValidity();
+        }
+
+        function toggleCustomization(opt, isChecked) {
+            if (isChecked) {
+                state.selectedCustomizations.push(opt);
+            } else {
+                state.selectedCustomizations = state.selectedCustomizations.filter(item => item.label !== opt.label);
+            }
+            updateCalculations();
+        }
+
+        function updateCalculations() {
+            const base = catalogData.base_price;
+            const extras = state.selectedCustomizations.reduce((sum, item) => sum + item.price, 0);
+            const total = base + extras;
+            const deposit = total * catalogData.deposit_rate;
+
+            calcBase.textContent = `${base} د.م`;
+            calcExtras.textContent = `${extras} د.م`;
+            calcTotal.textContent = `${total} د.م`;
+            calcDeposit.textContent = `${deposit.toFixed(0)} د.م`;
+        }
+
+        userNotes.oninput = (e) => {
+            state.notes = e.target.value.trim();
+        };
+
+        termsAccept.onchange = () => {
+            checkFormValidity();
+        };
+
+        function checkFormValidity() {
+            if (state.selectedSize && termsAccept.checked) {
+                submitBtn.classList.add('enabled');
+            } else {
+                submitBtn.classList.remove('enabled');
+            }
+        }
+
+        // توليد ملخص الطلب
+        submitBtn.onclick = () => {
+            const extras = state.selectedCustomizations.reduce((sum, item) => sum + item.price, 0);
+            const total = catalogData.base_price + extras;
+            const deposit = (total * catalogData.deposit_rate).toFixed(0);
+
+            let summaryText = `[طلب تفصيل خاص - Made to Order]\n`;
+            summaryText += `--------------------------\n`;
+            summaryText += `القطعة: ${catalogData.name}\n`;
+            summaryText += `القماش: ${catalogData.fabric}\n`;
+            summaryText += `المقاس: ${state.selectedSize}\n`;
+            
+            if (state.selectedCustomizations.length > 0) {
+                summaryText += `التعديلات واللمسات:\n`;
+                state.selectedCustomizations.forEach(c => {
+                    summaryText += ` - ${c.label} (${c.price} د.م)\n`;
+                });
+            } else {
+                summaryText += `التعديلات: بدون إضافات\n`;
+            }
+
+            if (state.notes) {
+                summaryText += `ملاحظات: ${state.notes}\n`;
+            }
+
+            summaryText += `--------------------------\n`;
+            summaryText += `الإجمالي: ${total} د.م\n`;
+            summaryText += `العربون المطلوب لحجز القماش: ${deposit} د.م\n`;
+            summaryText += `موافق على شروط البراند وسياسة العربون.`;
+
+            summaryOutput.textContent = summaryText;
+            outputSection.style.display = 'block';
+            outputSection.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // زر النسخ
+        copyBtn.onclick = () => {
+            navigator.clipboard.writeText(summaryOutput.textContent).then(() => {
+                copyBtn.textContent = "تم النسخ!";
+                setTimeout(() => copyBtn.textContent = "نسخ الملخص", 2000);
+            });
+        };
+
+        // زر الواتساب (افتراضي لرقم تجريبي أو عام)
+        whatsappBtn.onclick = () => {
+            const text = encodeURIComponent(summaryOutput.textContent);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        };
+
+        // تشغيل التطبيق
+        initUI();
+    </script>
+</body>
+</html>
